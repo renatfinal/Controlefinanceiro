@@ -795,7 +795,7 @@
             "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
         ];
 
-        let dataAtual = new Date(2026, 5, 20); // dia 20 para exemplo
+        let dataAtual = new Date(2026, 5, 21); 
         let dadosFinanceiros = JSON.parse(localStorage.getItem('dados_financeiros_app')) || {};
 
         const displayMesAno = document.getElementById('currentMonthYearDisplay');
@@ -839,6 +839,7 @@
         function renderizarMes() {
             const ano = dataAtual.getFullYear();
             const mes = dataAtual.getMonth();
+            const dia = dataAtual.getday();
             atualizarDisplayMesDia();
 
             const chaveMes = `${ano}-${mes}`;
