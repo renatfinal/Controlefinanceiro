@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanças · App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            color: #0f172a;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(145deg, #0b2b3b, #0f3b4a);
+            padding: 20px 18px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-icon-box {
+            background: rgba(255, 255, 255, 0.10);
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #b4e6f0;
+            backdrop-filter: blur(4px);
+        }
+
+        .header-title h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: white;
+        }
+
+        .header-title p {
+            font-size: 12px;
+            color: #a0c4d0;
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .calendar-btn, .donate-btn {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #d4edf5;
+            width: 40px;
+            height: 40px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 16px;
+        }
+
+        .calendar-btn:hover, .donate-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .donate-btn {
+            background: #facc15;
+            border: none;
+            color: #0f172a;
+            width: auto;
+            padding: 0 14px;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 40px;
+        }
+
+        .donate-btn i {
+            font-size: 14px;
+        }
+
+        .donate-btn:hover {
+            background: #fde047;
+            transform: scale(1.02);
+            color: #0b2b3b;
+        }
+
+        /* MÊS + DIA */
+        .month-selector-container {
+            padding: 12px 16px 8px;
+        }
+
+        .month-selector {
+            background: #f1f6fa;
+            border-radius: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 14px 6px 18px;
+            color: #1e3a4b;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .month-nav-btn {
+            background: transparent;
+            border: none;
+            color: #2c5368;
+            cursor: pointer;
+            font-size: 15px;
+            padding: 6px 10px;
+            border-radius: 30px;
+            transition: 0.15s;
+        }
+
+        .month-nav-btn:hover {
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        /* DESTAQUE DO DIA */
+        .day-highlight {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #0f3b4a, #1a4f62);
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 2px 14px 2px 12px;
+            border-radius: 40px;
+            gap: 6px;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 2px 8px rgba(10, 40, 55, 0.20);
+            letter-spacing: 0.2px;
+            line-height: 1.6;
+            backdrop-filter: blur(2px);
+        }
+
+        .day-highlight i {
+            font-size: 12px;
+            opacity: 0.8;
+            color: #b4e6f0;
+        }
+
+        .day-highlight .day-number {
+            background: rgba(255, 255, 255, 0.10);
+            padding: 0 6px;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+
+        .month-text {
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        /* CONTEÚDO */
+        .content {
+            padding: 8px 16px 150px 16px;
+            flex: 1;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #1e293b;
+        }
+
+        .section-title.entradas i {
+            color: #0f973d;
+            background: #e4f5ea;
+            width: 28px;
+            height: 28px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .section-title.saidas i {
+            color: #b45309;
+            background: #fef0db;
+            width: 28px;
+            height: 28px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .add-btn {
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.15s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .add-btn.entradas { background: #0f973d; }
+        .add-btn.saidas { background: #b45309; }
+        .add-btn:active { transform: scale(0.90); }
+
+        /* Empty */
+        .empty-state {
+            background: #f8fafc;
+            border: 1px dashed #cfdde8;
+            border-radius: 18px;
+            padding: 22px 12px;
+            text-align: center;
+            color: #5f7d95;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .empty-state i {
+            opacity: 0.5;
+            font-size: 18px;
+        }
+
+        /* Item card */
+        .item-card {
+            background: white;
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            animation: fadeIn 0.25s ease;
+            border: 1px solid #edf2f7;
+        }
+
+        .item-card.entrada-card { border-left: 4px solid #0f973d; }
+        .item-card.saida-card { border-left: 4px solid #b45309; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .item-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .item-input-name {
+            flex: 1;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #0f172a;
+            outline: none;
+            background: #fafdff;
+            transition: 0.15s;
+        }
+
+        .item-input-name:focus {
+            border-color: #9bb7c9;
+            background: white;
+        }
+
+        .delete-btn {
+            background: #fef0f0;
+            border: none;
+            color: #b91c1c;
+            width: 32px;
+            height: 32px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .delete-btn:hover { background: #fde2e2; }
+
+        .item-row-bottom {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .item-input-value {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: right;
+            outline: none;
+            width: 140px;
+            background: #fafdff;
+        }
+
+        .entrada-card .item-input-value { color: #0f973d; }
+        .saida-card .item-input-value { color: #b45309; }
+
+        /* Pago */
+        .item-card.pago {
+            opacity: 0.6;
+        }
+        .item-card.pago .item-input-name {
+            text-decoration: line-through;
+            color: #6b8a9e;
+        }
+        .item-card.pago .item-input-value {
+            text-decoration: line-through;
+            color: #7a8f9e !important;
+        }
+
+        .checkbox-container {
+            display: block;
+            position: relative;
+            padding-left: 24px;
+            cursor: pointer;
+            font-size: 14px;
+            user-select: none;
+        }
+
+        .checkbox-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: -2px;
+            left: 0;
+            height: 20px;
+            width: 20px;
+            background: white;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            transition: 0.1s;
+        }
+
+        .checkbox-container input:checked ~ .checkmark {
+            background-color: #b45309;
+            border-color: #b45309;
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        .checkbox-container input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+        .checkbox-container .checkmark:after {
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        /* RODAPÉ TOTAIS */
+        .footer-totals {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            background: linear-gradient(145deg, #1e3a4b, #14303e);
+            border-radius: 24px;
+            padding: 18px 18px 14px;
+            color: white;
+            box-shadow: 0 10px 30px -5px rgba(10, 30, 40, 0.35);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 14px;
+        }
+
+        .total-row:not(:last-child) {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .total-row.saldo-row {
+            padding-top: 10px;
+            font-weight: 700;
+            font-size: 17px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .total-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        .total-row.saldo-row .total-label {
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        /* MODAL */
+        .modal-months {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 25, 35, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 200;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            padding: 20px;
+        }
+
+        .modal-months.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 32px;
+            width: 100%;
+            max-width: 380px;
+            padding: 28px 24px 32px;
+            box-shadow: 0 30px 40px -10px rgba(0, 0, 0, 0.25);
+            transform: scale(0.94);
+            transition: transform 0.25s ease;
+        }
+
+        .modal-months.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f2c3b;
+        }
+
+        .close-modal-btn {
+            background: #f1f5f9;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 30px;
+            cursor: pointer;
+            color: #3e5e72;
+            font-size: 18px;
+            transition: 0.1s;
+        }
+
+        .close-modal-btn:hover {
+            background: #e2eaf0;
+        }
+
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .month-grid-btn {
+            background: #f5f9fc;
+            border: 1px solid #dfe8f0;
+            border-radius: 40px;
+            padding: 12px 4px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1f4053;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .month-grid-btn:hover {
+            background: #e9f0f6;
+            border-color: #b8cfdd;
+        }
+
+        .month-grid-btn.active {
+            background: #0f3b4a;
+            color: white;
+            border-color: #0f3b4a;
+        }
+
+        /* NOVA PÁGINA DE APOIO (overlay) */
+        .support-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 25, 35, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 300;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .support-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .support-card {
+            background: white;
+            max-width: 400px;
+            width: 100%;
+            border-radius: 36px;
+            padding: 32px 28px 28px;
+            box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            transform: scale(0.92);
+            transition: transform 0.3s ease;
+        }
+
+        .support-overlay.open .support-card {
+            transform: scale(1);
+        }
+
+        .support-card .icon-heart {
+            background: #fce9e9;
+            width: 64px;
+            height: 64px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            font-size: 28px;
+            color: #b91c1c;
+        }
+
+        .support-card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 8px;
+        }
+
+        .support-card p {
+            color: #2e4a5e;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .support-card .btn-donate-now {
+            background: #facc15;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #0b2b3b;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(250, 204, 21, 0.35);
+            margin-top: 6px;
+        }
+
+        .support-card .btn-donate-now:hover {
+            background: #fde047;
+            transform: scale(1.02);
+            box-shadow: 0 6px 16px rgba(250, 204, 21, 0.4);
+        }
+
+        .support-card .btn-close-support {
+            background: transparent;
+            border: none;
+            color: #6c8b9e;
+            font-size: 13px;
+            margin-top: 18px;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 4px 12px;
+        }
+
+        .support-card .btn-close-support:hover {
+            color: #0b2b3b;
+        }
+
+        /* ajustes */
+        .mt-2 { margin-top: 6px; }
+        .text-muted { color: #4f7389; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="appContainer">
+
+    <header class="header">
+        <div class="header-left">
+            <div class="header-icon-box">
+                <i class="fa-regular fa-compass"></i>
+            </div>
+            <div class="header-title">
+                <h1>Finanças</h1>
+                <p>Organize seu mês</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="donate-btn" id="openSupportBtn">
+                <i class="fa-regular fa-heart"></i> Colabore
+            </button>
+            <button class="calendar-btn" id="openCalendarBtn" title="Selecionar mês">
+                <i class="fa-regular fa-calendar"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="month-selector-container">
+        <div class="month-selector">
+            <button class="month-nav-btn" id="prevMonthBtn"><i class="fa-solid fa-chevron-left"></i></button>
+            <span id="currentMonthYearDisplay">
+                <!-- será preenchido via JS com o dia destacado -->
+            </span>
+            <button class="month-nav-btn" id="nextMonthBtn"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <main class="content">
+        <div class="section-header">
+            <div class="section-title entradas">
+                <i class="fa-solid fa-arrow-down"></i>
+                <span>ENTRADAS</span>
+            </div>
+            <button class="add-btn entradas" id="addEntradaBtn"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        <div id="entradasContainer"></div>
+
+        <div class="section-header">
+            <div class="section-title saidas">
+                <i class="fa-solid fa-arrow-up"></i>
+                <span>SAÍDAS</span>
+            </div>
+            <button class="add-btn saidas" id="addSaidaBtn"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        <div id="saidasContainer"></div>
+    </main>
+
+    <div class="footer-totals">
+        <div class="total-row">
+            <div class="total-label"><i class="fa-regular fa-circle-down"></i> Entradas</div>
+            <div id="totalEntradasDisplay">R$ 0,00</div>
+        </div>
+        <div class="total-row">
+            <div class="total-label"><i class="fa-regular fa-circle-up"></i> Saídas</div>
+            <div id="totalSaidasDisplay">R$ 0,00</div>
+        </div>
+        <div class="total-row saldo-row">
+            <div class="total-label"><i class="fa-solid fa-scale-balanced"></i> Saldo</div>
+            <div id="saldoDisplay">R$ 0,00</div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL MÊS -->
+<div class="modal-months" id="monthsModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Escolha o mês</h2>
+            <button class="close-modal-btn" id="closeCalendarBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="months-grid" id="monthsGrid"></div>
+    </div>
+</div>
+
+<!-- OVERLAY APOIO -->
+<div class="support-overlay" id="supportOverlay">
+    <div class="support-card">
+        <div class="icon-heart"><i class="fa-regular fa-heart"></i></div>
+        <h2>💚 Apoie este projeto</h2>
+        <p>
+            Este aplicativo foi desenvolvido de forma independente com dedicação para ajudar pessoas no dia a dia. 
+            Se ele tem sido útil para você, considere fazer uma contribuição voluntária.
+        </p>
+        <p>
+            Sua ajuda contribui para a manutenção, melhorias, novas funcionalidades e atualizações constantes do aplicativo.
+        </p>
+        <p style="font-weight: 500; color: #0b2b3b;">
+            Muito obrigado pelo seu apoio e por fazer parte deste projeto.
+        </p>
+
+        <a href="https://mpago.li/2XN1XXy" target="_blank" class="btn-donate-now">
+            <i class="fa-regular fa-hand-holding-heart"></i> Quero apoiar
+        </a>
+        <button class="btn-close-support" id="closeSupportBtn">Fechar</button>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const NOMES_MESES = [
+            "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+            "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+        ];
+
+        let dataAtual = new Date(2026, 5, 20); // dia 20 para exemplo
+        let dadosFinanceiros = JSON.parse(localStorage.getItem('dados_financeiros_app')) || {};
+
+        const displayMesAno = document.getElementById('currentMonthYearDisplay');
+        const btnMesAnterior = document.getElementById('prevMonthBtn');
+        const btnMesProximo = document.getElementById('nextMonthBtn');
+        const btnAbrirCalendario = document.getElementById('openCalendarBtn');
+        const btnFecharCalendario = document.getElementById('closeCalendarBtn');
+        const modalCalendario = document.getElementById('monthsModal');
+        const gridMeses = document.getElementById('monthsGrid');
+
+        const containerEntradas = document.getElementById('entradasContainer');
+        const containerSaidas = document.getElementById('saidasContainer');
+        const btnAddEntrada = document.getElementById('addEntradaBtn');
+        const btnAddSaida = document.getElementById('addSaidaBtn');
+
+        const displayTotalEntradas = document.getElementById('totalEntradasDisplay');
+        const displayTotalSaidas = document.getElementById('totalSaidasDisplay');
+        const displaySaldo = document.getElementById('saldoDisplay');
+
+        // Support
+        const supportOverlay = document.getElementById('supportOverlay');
+        const openSupportBtn = document.getElementById('openSupportBtn');
+        const closeSupportBtn = document.getElementById('closeSupportBtn');
+
+        function atualizarDisplayMesDia() {
+            const dia = dataAtual.getDate();
+            const mes = dataAtual.getMonth();
+            const ano = dataAtual.getFullYear();
+            const nomeMes = NOMES_MESES[mes];
+            
+            // Monta o HTML com destaque do dia
+            displayMesAno.innerHTML = `
+                <span class="day-highlight">
+                    <i class="fa-regular fa-calendar-day"></i>
+                    <span class="day-number">${dia}</span>
+                    <span class="month-text">${nomeMes} ${ano}</span>
+                </span>
+            `;
+        }
+
+        function renderizarMes() {
+            const ano = dataAtual.getFullYear();
+            const mes = dataAtual.getMonth();
+            atualizarDisplayMesDia();
+
+            const chaveMes = `${ano}-${mes}`;
+            if (!dadosFinanceiros[chaveMes]) {
+                dadosFinanceiros[chaveMes] = { entradas: [], saidas: [] };
+            }
+
+            renderizarLista('entradas', chaveMes, containerEntradas);
+            renderizarLista('saidas', chaveMes, containerSaidas);
+            calcularTotais(chaveMes);
+        }
+
+        function salvarDados() {
+            localStorage.setItem('dados_financeiros_app', JSON.stringify(dadosFinanceiros));
+        }
+
+        function renderizarLista(tipo, chaveMes, container) {
+            container.innerHTML = '';
+            const itens = dadosFinanceiros[chaveMes][tipo];
+
+            if (itens.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-regular fa-receipt"></i>
+                        Nenhuma ${tipo === 'entradas' ? 'entrada' : 'saída'} cadastrada
+                    </div>`;
+                return;
+            }
+
+            itens.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `item-card ${tipo === 'entradas' ? 'entrada-card' : 'saida-card'} ${item.pago ? 'pago' : ''}`;
+                
+                let checkboxHTML = '';
+                if (tipo === 'saidas') {
+                    checkboxHTML = `
+                        <label class="checkbox-container">
+                            <input type="checkbox" ${item.pago ? 'checked' : ''} onchange="alternarStatusPago('${chaveMes}', ${index}, this.checked)">
+                            <span class="checkmark"></span>
+                        </label>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="item-row-top">
+                        <input type="text" class="item-input-name" value="${item.nome}" placeholder="${tipo === 'entradas' ? 'Ex: Salário' : 'Ex: Mercado'}" onchange="atualizarNomeItem('${tipo}', '${chaveMes}', ${index}, this.value)">
+                        <button class="delete-btn" onclick="removerItem('${tipo}', '${chaveMes}', ${index})">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </div>
+                    <div class="item-row-bottom">
+                        <input type="text" class="item-input-value" value="${formatarMoeda(item.valor)}" oninput="mascaraMoeda(this)" onchange="atualizarValorItem('${tipo}', '${chaveMes}', ${index}, this.value)">
+                        ${checkboxHTML}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function adicionarItem(tipo) {
+            const chaveMes = `${dataAtual.getFullYear()}-${dataAtual.getMonth()}`;
+            dadosFinanceiros[chaveMes][tipo].push({ nome: '', valor: 0, pago: false });
+            salvarDados();
+            renderizarMes();
+        }
+
+        btnAddEntrada.addEventListener('click', () => adicionarItem('entradas'));
+        btnAddSaida.addEventListener('click', () => adicionarItem('saidas'));
+
+        window.removerItem = function(tipo, chaveMes, index) {
+            dadosFinanceiros[chaveMes][tipo].splice(index, 1);
+            salvarDados();
+            renderizarMes();
+        };
+
+        window.atualizarNomeItem = function(tipo, chaveMes, index, valor) {
+            dadosFinanceiros[chaveMes][tipo][index].nome = valor;
+            salvarDados();
+        };
+
+        window.atualizarValorItem = function(tipo, chaveMes, index, textoValor) {
+            dadosFinanceiros[chaveMes][tipo][index].valor = converterTextoParaNumero(textoValor);
+            salvarDados();
+            calcularTotais(chaveMes);
+        };
+
+        window.alternarStatusPago = function(chaveMes, index, estaPago) {
+            dadosFinanceiros[chaveMes]['saidas'][index].pago = estaPago;
+            salvarDados();
+            renderizarMes();
+        };
+
+        btnMesAnterior.addEventListener('click', () => {
+            // mantém o dia, mas muda o mês
+            const diaAtual = dataAtual.getDate();
+            dataAtual.setMonth(dataAtual.getMonth() - 1);
+            // se o dia não existir no novo mês, ajusta para o último dia
+            if (dataAtual.getDate() !== diaAtual) {
+                dataAtual.setDate(0);
+            }
+            renderizarMes();
+        });
+
+        btnMesProximo.addEventListener('click', () => {
+            const diaAtual = dataAtual.getDate();
+            dataAtual.setMonth(dataAtual.getMonth() + 1);
+            if (dataAtual.getDate() !== diaAtual) {
+                dataAtual.setDate(0);
+            }
+            renderizarMes();
+        });
+
+        btnAbrirCalendario.addEventListener('click', () => {
+            renderizarGridMesesModal();
+            modalCalendario.classList.add('active');
+        });
+
+        btnFecharCalendario.addEventListener('click', () => modalCalendario.classList.remove('active'));
+
+        function configurarModalMeses() {
+            modalCalendario.addEventListener('click', (e) => {
+                if (e.target === modalCalendario) modalCalendario.classList.remove('active');
+            });
+        }
+
+        function renderizarGridMesesModal() {
+            gridMeses.innerHTML = '';
+            const mesSelecionado = dataAtual.getMonth();
+            
+            NOMES_MESES.forEach((nome, index) => {
+                const btnMes = document.createElement('button');
+                btnMes.className = `month-grid-btn ${index === mesSelecionado ? 'active' : ''}`;
+                btnMes.textContent = nome;
+                
+                btnMes.addEventListener('click', () => {
+                    // ao trocar o mês, mantém o dia atual (se possível)
+                    const diaAtual = dataAtual.getDate();
+                    dataAtual.setMonth(index);
+                    if (dataAtual.getDate() !== diaAtual) {
+                        dataAtual.setDate(0);
+                    }
+                    modalCalendario.classList.remove('active');
+                    renderizarMes();
+                });
+                gridMeses.appendChild(btnMes);
+            });
+        }
+
+        function calcularTotais(chaveMes) {
+            const totalEntradas = dadosFinanceiros[chaveMes]['entradas'].reduce((acc, item) => acc + item.valor, 0);
+            const totalSaidas = dadosFinanceiros[chaveMes]['saidas'].reduce((acc, item) => acc + item.valor, 0);
+            const saldo = totalEntradas - totalSaidas;
+
+            displayTotalEntradas.textContent = formatarMoeda(totalEntradas);
+            displayTotalSaidas.textContent = formatarMoeda(totalSaidas);
+            displaySaldo.textContent = formatarMoeda(saldo);
+        }
+
+        window.mascaraMoeda = function(input) {
+            let valor = input.value.replace(/\D/g, "");
+            valor = (valor / 100).toFixed(2) + "";
+            valor = valor.replace(".", ",");
+            valor = valor.replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+            input.value = "R$ " + valor;
+        };
+
+        function formatarMoeda(valor) {
+            return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valor);
+        }
+
+        function converterTextoParaNumero(texto) {
+            if (!texto) return 0;
+            let limpo = texto.replace("R$", "").replace(/\s/g, "").replace(/\./g, "").replace(",", ".");
+            let num = parseFloat(limpo);
+            return isNaN(num) ? 0 : num;
+        }
+
+        // SUPPORT
+        openSupportBtn.addEventListener('click', () => {
+            supportOverlay.classList.add('open');
+        });
+
+        closeSupportBtn.addEventListener('click', () => {
+            supportOverlay.classList.remove('open');
+        });
+
+        supportOverlay.addEventListener('click', (e) => {
+            if (e.target === supportOverlay) supportOverlay.classList.remove('open');
+        });
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            renderizarMes();
+            configurarModalMeses();
+        });
+    })();
+</script>
+</body>
+</html>
