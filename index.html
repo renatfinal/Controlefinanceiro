@@ -60,6 +60,15 @@
             font-size: 20px;
             color: #b4e6f0;
             backdrop-filter: blur(4px);
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .header-icon-box:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: scale(1.03);
+            color: white;
         }
 
         .header-title h1 {
@@ -260,7 +269,7 @@
         .add-btn.saidas { background: #b45309; }
         .add-btn:active { transform: scale(0.90); }
 
-        /* Empty */
+        /* Empty state */
         .empty-state {
             background: #f8fafc;
             border: 1px dashed #cfdde8;
@@ -477,8 +486,8 @@
             font-weight: 600;
         }
 
-        /* MODAL */
-        .modal-months {
+        /* MODAIS E OVERLAYS */
+        .modal-months, .modal-days {
             position: fixed;
             top: 0;
             left: 0;
@@ -496,7 +505,7 @@
             padding: 20px;
         }
 
-        .modal-months.active {
+        .modal-months.active, .modal-days.active {
             opacity: 1;
             pointer-events: auto;
         }
@@ -512,7 +521,7 @@
             transition: transform 0.25s ease;
         }
 
-        .modal-months.active .modal-content {
+        .modal-months.active .modal-content, .modal-days.active .modal-content {
             transform: scale(1);
         }
 
@@ -520,13 +529,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .modal-header h2 {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 700;
-            color: #0f2c3b;
+            color: #4f687a;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
 
         .close-modal-btn {
@@ -545,6 +556,7 @@
             background: #e2eaf0;
         }
 
+        /* GRID DE MESES */
         .months-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -574,7 +586,87 @@
             border-color: #0f3b4a;
         }
 
-        /* NOVA PÁGINA DE APOIO (overlay) */
+        /* NOVO CALENDÁRIO DIÁRIO (BASEADO NA FOTO) */
+        .calendar-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #4f46e5;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: capitalize;
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+
+        .modal-nav-arrow {
+            background: #f1f5f9;
+            border: none;
+            color: #4f46e5;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: 0.15s;
+        }
+
+        .modal-nav-arrow:hover {
+            background: #e2e8f0;
+        }
+
+        .weekdays-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-weight: 600;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px 6px;
+        }
+
+        .day-grid-btn {
+            background: #f8fafc;
+            border: none;
+            border-radius: 50%;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .day-grid-btn:hover:not(.empty-day) {
+            background: #e2e8f0;
+        }
+
+        .day-grid-btn.empty-day {
+            background: transparent;
+            color: #cbd5e1;
+            cursor: default;
+        }
+
+        .day-grid-btn.active-day {
+            background: #4f46e5;
+            color: white;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4);
+            font-weight: 700;
+        }
+
+        /* OVERLAY APOIO */
         .support-overlay {
             position: fixed;
             top: 0;
@@ -678,10 +770,6 @@
         .support-card .btn-close-support:hover {
             color: #0b2b3b;
         }
-
-        /* ajustes */
-        .mt-2 { margin-top: 6px; }
-        .text-muted { color: #4f7389; font-size: 13px; }
     </style>
 </head>
 <body>
@@ -690,9 +778,9 @@
 
     <header class="header">
         <div class="header-left">
-            <div class="header-icon-box">
+            <button class="header-icon-box" id="compassBtn" title="Calendário Mensal">
                 <i class="fa-regular fa-compass"></i>
-            </div>
+            </button>
             <div class="header-title">
                 <h1>Finanças</h1>
                 <p>Organize seu mês</p>
@@ -711,9 +799,7 @@
     <div class="month-selector-container">
         <div class="month-selector">
             <button class="month-nav-btn" id="prevMonthBtn"><i class="fa-solid fa-chevron-left"></i></button>
-            <span id="currentMonthYearDisplay">
-                <!-- será preenchido via JS com o dia destacado -->
-            </span>
+            <span id="currentMonthYearDisplay"></span>
             <button class="month-nav-btn" id="nextMonthBtn"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
     </div>
@@ -754,7 +840,6 @@
     </div>
 </div>
 
-<!-- MODAL MÊS -->
 <div class="modal-months" id="monthsModal">
     <div class="modal-content">
         <div class="modal-header">
@@ -765,22 +850,32 @@
     </div>
 </div>
 
-<!-- OVERLAY APOIO -->
+<div class="modal-days" id="daysModal">
+    <div class="modal-content">
+        <div class="modal-header" style="margin-bottom: 10px; justify-content: flex-end;">
+            <button class="close-modal-btn" id="closeDaysModalBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="calendar-nav-header">
+            <button class="modal-nav-arrow" id="modalPrevMonth"><i class="fa-solid fa-chevron-left"></i></button>
+            <span id="modalMonthYearTitle"></span>
+            <button class="modal-nav-arrow" id="modalNextMonth"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div class="weekdays-header">
+            <div>D</div><div>S</div><div>T</div><div>Q</div><div>Q</div><div>S</div><div>S</div>
+        </div>
+
+        <div class="days-grid" id="modalDaysGrid"></div>
+    </div>
+</div>
+
 <div class="support-overlay" id="supportOverlay">
     <div class="support-card">
         <div class="icon-heart"><i class="fa-regular fa-heart"></i></div>
         <h2>💚 Apoie este projeto</h2>
-        <p>
-            Este aplicativo foi desenvolvido de forma independente com dedicação para ajudar pessoas no dia a dia. 
-            Se ele tem sido útil para você, considere fazer uma contribuição voluntária.
-        </p>
-        <p>
-            Sua ajuda contribui para a manutenção, melhorias, novas funcionalidades e atualizações constantes do aplicativo.
-        </p>
-        <p style="font-weight: 500; color: #0b2b3b;">
-            Muito obrigado pelo seu apoio e por fazer parte deste projeto.
-        </p>
-
+        <p>Este aplicativo foi desenvolvido de forma independente com dedicação para ajudar pessoas no dia a dia.</p>
+        <p>Sua ajuda contribui para a manutenção, melhorias e novas funcionalidades do aplicativo.</p>
         <a href="https://mpago.li/2XN1XXy" target="_blank" class="btn-donate-now">
             <i class="fa-regular fa-hand-holding-heart"></i> Quero apoiar
         </a>
@@ -795,16 +890,26 @@
             "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
         ];
 
-        let dataAtual = new Date(2026, 5, 21); 
+        let dataAtual = new Date(); 
         let dadosFinanceiros = JSON.parse(localStorage.getItem('dados_financeiros_app')) || {};
 
         const displayMesAno = document.getElementById('currentMonthYearDisplay');
         const btnMesAnterior = document.getElementById('prevMonthBtn');
         const btnMesProximo = document.getElementById('nextMonthBtn');
+        
         const btnAbrirCalendario = document.getElementById('openCalendarBtn');
         const btnFecharCalendario = document.getElementById('closeCalendarBtn');
         const modalCalendario = document.getElementById('monthsModal');
         const gridMeses = document.getElementById('monthsGrid');
+
+        const compassBtn = document.getElementById('compassBtn');
+        const modalDias = document.getElementById('daysModal');
+        const btnFecharDiasModal = document.getElementById('closeDaysModalBtn');
+        const modalDaysGrid = document.getElementById('modalDaysGrid');
+        const modalMonthYearTitle = document.getElementById('modalMonthYearTitle');
+        
+        const modalPrevMonth = document.getElementById('modalPrevMonth');
+        const modalNextMonth = document.getElementById('modalNextMonth');
 
         const containerEntradas = document.getElementById('entradasContainer');
         const containerSaidas = document.getElementById('saidasContainer');
@@ -815,7 +920,6 @@
         const displayTotalSaidas = document.getElementById('totalSaidasDisplay');
         const displaySaldo = document.getElementById('saldoDisplay');
 
-        // Support
         const supportOverlay = document.getElementById('supportOverlay');
         const openSupportBtn = document.getElementById('openSupportBtn');
         const closeSupportBtn = document.getElementById('closeSupportBtn');
@@ -824,14 +928,11 @@
             const dia = dataAtual.getDate();
             const mes = dataAtual.getMonth();
             const ano = dataAtual.getFullYear();
-            const nomeMes = NOMES_MESES[mes];
-            
-            // Monta o HTML com destaque do dia
             displayMesAno.innerHTML = `
                 <span class="day-highlight">
                     <i class="fa-regular fa-calendar-day"></i>
                     <span class="day-number">${dia}</span>
-                    <span class="month-text">${nomeMes} ${ano}</span>
+                    <span class="month-text">${NOMES_MESES[mes]} ${ano}</span>
                 </span>
             `;
         }
@@ -839,7 +940,6 @@
         function renderizarMes() {
             const ano = dataAtual.getFullYear();
             const mes = dataAtual.getMonth();
-            const dia = dataAtual.getday();
             atualizarDisplayMesDia();
 
             const chaveMes = `${ano}-${mes}`;
@@ -851,6 +951,25 @@
             renderizarLista('saidas', chaveMes, containerSaidas);
             calcularTotais(chaveMes);
         }
+
+        function mudeMes(delta) {
+            const diaOriginal = dataAtual.getDate();
+            dataAtual.setMonth(dataAtual.getMonth() + delta);
+            if (dataAtual.getDate() !== diaOriginal) dataAtual.setDate(0);
+            renderizarMes();
+        }
+
+        btnMesAnterior.addEventListener('click', () => mudeMes(-1));
+        btnMesProximo.addEventListener('click', () => mudeMes(1));
+
+        modalPrevMonth.addEventListener('click', () => {
+            mudeMes(-1);
+            renderizarCalendarioDiasModal();
+        });
+        modalNextMonth.addEventListener('click', () => {
+            mudeMes(1);
+            renderizarCalendarioDiasModal();
+        });
 
         function salvarDados() {
             localStorage.setItem('dados_financeiros_app', JSON.stringify(dadosFinanceiros));
@@ -932,61 +1051,73 @@
             renderizarMes();
         };
 
-        btnMesAnterior.addEventListener('click', () => {
-            // mantém o dia, mas muda o mês
-            const diaAtual = dataAtual.getDate();
-            dataAtual.setMonth(dataAtual.getMonth() - 1);
-            // se o dia não existir no novo mês, ajusta para o último dia
-            if (dataAtual.getDate() !== diaAtual) {
-                dataAtual.setDate(0);
-            }
-            renderizarMes();
-        });
-
-        btnMesProximo.addEventListener('click', () => {
-            const diaAtual = dataAtual.getDate();
-            dataAtual.setMonth(dataAtual.getMonth() + 1);
-            if (dataAtual.getDate() !== diaAtual) {
-                dataAtual.setDate(0);
-            }
-            renderizarMes();
-        });
-
         btnAbrirCalendario.addEventListener('click', () => {
             renderizarGridMesesModal();
             modalCalendario.classList.add('active');
         });
-
         btnFecharCalendario.addEventListener('click', () => modalCalendario.classList.remove('active'));
-
-        function configurarModalMeses() {
-            modalCalendario.addEventListener('click', (e) => {
-                if (e.target === modalCalendario) modalCalendario.classList.remove('active');
-            });
-        }
 
         function renderizarGridMesesModal() {
             gridMeses.innerHTML = '';
             const mesSelecionado = dataAtual.getMonth();
-            
             NOMES_MESES.forEach((nome, index) => {
                 const btnMes = document.createElement('button');
                 btnMes.className = `month-grid-btn ${index === mesSelecionado ? 'active' : ''}`;
                 btnMes.textContent = nome;
-                
                 btnMes.addEventListener('click', () => {
-                    // ao trocar o mês, mantém o dia atual (se possível)
-                    const diaAtual = dataAtual.getDate();
+                    const diaOriginal = dataAtual.getDate();
                     dataAtual.setMonth(index);
-                    if (dataAtual.getDate() !== diaAtual) {
-                        dataAtual.setDate(0);
-                    }
+                    if (dataAtual.getDate() !== diaOriginal) dataAtual.setDate(0);
                     modalCalendario.classList.remove('active');
                     renderizarMes();
                 });
                 gridMeses.appendChild(btnMes);
             });
         }
+
+        compassBtn.addEventListener('click', () => {
+            renderizarCalendarioDiasModal();
+            modalDias.classList.add('active');
+        });
+        btnFecharDiasModal.addEventListener('click', () => modalDias.classList.remove('active'));
+
+        function renderizarCalendarioDiasModal() {
+            modalDaysGrid.innerHTML = '';
+            const ano = dataAtual.getFullYear();
+            const mes = dataAtual.getMonth();
+            
+            modalMonthYearTitle.textContent = `${NOMES_MESES[mes]} ${ano}`;
+
+            const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
+            const totalDiasMes = new Date(ano, mes + 1, 0).getDate();
+            const diaAtivo = dataAtual.getDate();
+
+            for (let i = 0; i < primeiroDiaSemana; i++) {
+                const vazio = document.createElement('div');
+                vazio.className = 'day-grid-btn empty-day';
+                modalDaysGrid.appendChild(vazio);
+            }
+
+            for (let dia = 1; dia <= totalDiasMes; dia++) {
+                const btnDia = document.createElement('button');
+                btnDia.className = `day-grid-btn ${dia === diaAtivo ? 'active-day' : ''}`;
+                btnDia.textContent = dia;
+                
+                btnDia.addEventListener('click', () => {
+                    dataAtual.setDate(dia);
+                    modalDias.classList.remove('active');
+                    renderizarMes();
+                });
+                
+                modalDaysGrid.appendChild(btnDia);
+            }
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modalCalendario) modalCalendario.classList.remove('active');
+            if (e.target === modalDias) modalDias.classList.remove('active');
+            if (e.target === supportOverlay) supportOverlay.classList.remove('open');
+        });
 
         function calcularTotais(chaveMes) {
             const totalEntradas = dadosFinanceiros[chaveMes]['entradas'].reduce((acc, item) => acc + item.valor, 0);
@@ -1017,24 +1148,14 @@
             return isNaN(num) ? 0 : num;
         }
 
-        // SUPPORT
-        openSupportBtn.addEventListener('click', () => {
-            supportOverlay.classList.add('open');
-        });
+        openSupportBtn.addEventListener('click', () => supportOverlay.classList.add('open'));
+        closeSupportBtn.addEventListener('click', () => supportOverlay.classList.remove('open'));
 
-        closeSupportBtn.addEventListener('click', () => {
-            supportOverlay.classList.remove('open');
-        });
-
-        supportOverlay.addEventListener('click', (e) => {
-            if (e.target === supportOverlay) supportOverlay.classList.remove('open');
-        });
-
-        // Init
         window.addEventListener('DOMContentLoaded', () => {
             renderizarMes();
-            configurarModalMeses();
         });
+
+        renderizarMes();
     })();
 </script>
 </body>
