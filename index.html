@@ -143,7 +143,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 6px 14px 6px 18px;
+            padding: 6px 14px 6px 14px;
             color: #1e3a4b;
             font-weight: 600;
             font-size: 14px;
@@ -165,46 +165,51 @@
             background: rgba(0, 0, 0, 0.03);
         }
 
-        /* DESTAQUE DO DIA */
+        /* ATUALIZADO: DESTAQUE DO DIA EM AMARELO COM CÍRCULO */
         .day-highlight {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(145deg, #0f3b4a, #1a4f62);
-            color: white;
+            background: #facc15; /* Amarelo igual ao Colabore */
+            color: #0b2b3b; /* Texto escuro para contraste */
             font-weight: 700;
-            font-size: 16px;
-            padding: 2px 14px 2px 12px;
+            font-size: 15px;
+            padding: 4px 14px 4px 10px;
             border-radius: 40px;
-            gap: 6px;
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 2px 8px rgba(10, 40, 55, 0.20);
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(250, 204, 21, 0.25);
             letter-spacing: 0.2px;
-            line-height: 1.6;
-            backdrop-filter: blur(2px);
+            line-height: 1;
         }
 
         .day-highlight i {
-            font-size: 12px;
-            opacity: 0.8;
-            color: #b4e6f0;
+            font-size: 13px;
+            color: #0b2b3b;
+            opacity: 0.9;
         }
 
+        /* O círculo no número do dia */
         .day-highlight .day-number {
-            background: rgba(255, 255, 255, 0.10);
-            padding: 0 6px;
-            border-radius: 30px;
-            font-weight: 700;
+            background: rgba(255, 255, 255, 0.65);
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 13px;
+            color: #0b2b3b;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
         .month-text {
-            font-weight: 500;
-            opacity: 0.9;
+            font-weight: 600;
         }
 
         /* CONTEÚDO */
         .content {
-            padding: 8px 16px 150px 16px;
+            padding: 8px 16px 20px 16px;
             flex: 1;
         }
 
@@ -441,25 +446,64 @@
             transform: rotate(45deg);
         }
 
+        /* CAIXA DE OBSERVAÇÕES ABAIXO DO APP */
+        .observations-container {
+            padding: 0 16px 190px 16px;
+        }
+
+        .observations-box {
+            background: #fafafa;
+            border: 1px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 12px;
+        }
+
+        .observations-box label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .observations-box textarea {
+            width: 100%;
+            height: 70px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 13px;
+            color: #334155;
+            resize: none;
+            outline: none;
+            line-height: 1.5;
+        }
+
         /* RODAPÉ TOTAIS */
         .footer-totals {
-            position: absolute;
+            position: fixed;
             bottom: 16px;
-            left: 16px;
-            right: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 408px;
             background: linear-gradient(145deg, #1e3a4b, #14303e);
             border-radius: 24px;
-            padding: 18px 18px 14px;
+            padding: 14px 18px;
             color: white;
             box-shadow: 0 10px 30px -5px rgba(10, 30, 40, 0.35);
+            z-index: 100;
         }
 
         .total-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 6px 0;
-            font-size: 14px;
+            padding: 4px 0;
+            font-size: 13px;
         }
 
         .total-row:not(:last-child) {
@@ -467,9 +511,9 @@
         }
 
         .total-row.saldo-row {
-            padding-top: 10px;
+            padding-top: 8px;
             font-weight: 700;
-            font-size: 17px;
+            font-size: 16px;
             border-top: 1px solid rgba(255, 255, 255, 0.12);
         }
 
@@ -586,12 +630,21 @@
             border-color: #0f3b4a;
         }
 
-        /* NOVO CALENDÁRIO DIÁRIO (BASEADO NA FOTO) */
+        .month-grid-btn.passed {
+            background: #facc15;
+            color: #0f172a;
+            border-color: #e2b007;
+        }
+        .month-grid-btn.passed:hover {
+            background: #fde047;
+        }
+
+        /* CALENDÁRIO DIÁRIO (MUDADO PARA AMARELO) */
         .calendar-nav-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            color: #4f46e5;
+            color: #0f3b4a;
             font-size: 18px;
             font-weight: 700;
             text-transform: capitalize;
@@ -602,7 +655,7 @@
         .modal-nav-arrow {
             background: #f1f5f9;
             border: none;
-            color: #4f46e5;
+            color: #0f3b4a;
             width: 36px;
             height: 36px;
             border-radius: 50%;
@@ -660,9 +713,9 @@
         }
 
         .day-grid-btn.active-day {
-            background: #4f46e5;
-            color: white;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4);
+            background: #facc15;
+            color: #0f172a;
+            box-shadow: 0 4px 10px rgba(250, 204, 21, 0.4);
             font-weight: 700;
         }
 
@@ -824,6 +877,13 @@
         <div id="saidasContainer"></div>
     </main>
 
+    <div class="observations-container">
+        <div class="observations-box">
+            <label for="obsTextarea"><i class="fa-regular fa-comment-dots"></i> Observações do Mês</label>
+            <textarea id="obsTextarea" placeholder="Digite alguma observação escrita aqui..."></textarea>
+        </div>
+    </div>
+
     <div class="footer-totals">
         <div class="total-row">
             <div class="total-label"><i class="fa-regular fa-circle-down"></i> Entradas</div>
@@ -832,6 +892,10 @@
         <div class="total-row">
             <div class="total-label"><i class="fa-regular fa-circle-up"></i> Saídas</div>
             <div id="totalSaidasDisplay">R$ 0,00</div>
+        </div>
+        <div class="total-row">
+            <div class="total-label"><i class="fa-solid fa-hand-holding-dollar"></i> Saldo Devedor</div>
+            <div id="totalDevedorDisplay">R$ 0,00</div>
         </div>
         <div class="total-row saldo-row">
             <div class="total-label"><i class="fa-solid fa-scale-balanced"></i> Saldo</div>
@@ -918,7 +982,10 @@
 
         const displayTotalEntradas = document.getElementById('totalEntradasDisplay');
         const displayTotalSaidas = document.getElementById('totalSaidasDisplay');
+        const displayTotalDevedor = document.getElementById('totalDevedorDisplay');
         const displaySaldo = document.getElementById('saldoDisplay');
+
+        const obsTextarea = document.getElementById('obsTextarea');
 
         const supportOverlay = document.getElementById('supportOverlay');
         const openSupportBtn = document.getElementById('openSupportBtn');
@@ -944,8 +1011,14 @@
 
             const chaveMes = `${ano}-${mes}`;
             if (!dadosFinanceiros[chaveMes]) {
-                dadosFinanceiros[chaveMes] = { entradas: [], saidas: [] };
+                dadosFinanceiros[chaveMes] = { entradas: [], saidas: [], observacao: "" };
             }
+
+            if (dadosFinanceiros[chaveMes].observacao === undefined) {
+                dadosFinanceiros[chaveMes].observacao = "";
+            }
+
+            obsTextarea.value = dadosFinanceiros[chaveMes].observacao;
 
             renderizarLista('entradas', chaveMes, containerEntradas);
             renderizarLista('saidas', chaveMes, containerSaidas);
@@ -974,6 +1047,14 @@
         function salvarDados() {
             localStorage.setItem('dados_financeiros_app', JSON.stringify(dadosFinanceiros));
         }
+
+        obsTextarea.addEventListener('input', () => {
+            const chaveMes = `${dataAtual.getFullYear()}-${dataAtual.getMonth()}`;
+            if (dadosFinanceiros[chaveMes]) {
+                dadosFinanceiros[chaveMes].observacao = obsTextarea.value;
+                salvarDados();
+            }
+        });
 
         function renderizarLista(tipo, chaveMes, container) {
             container.innerHTML = '';
@@ -1020,6 +1101,9 @@
 
         function adicionarItem(tipo) {
             const chaveMes = `${dataAtual.getFullYear()}-${dataAtual.getMonth()}`;
+            if (!dadosFinanceiros[chaveMes]) {
+                dadosFinanceiros[chaveMes] = { entradas: [], saidas: [], observacao: "" };
+            }
             dadosFinanceiros[chaveMes][tipo].push({ nome: '', valor: 0, pago: false });
             salvarDados();
             renderizarMes();
@@ -1059,10 +1143,32 @@
 
         function renderizarGridMesesModal() {
             gridMeses.innerHTML = '';
-            const mesSelecionado = dataAtual.getMonth();
+            
+            const hoje = new Date();
+            const anoAtualReal = hoje.getFullYear();
+            const mesAtualReal = hoje.getMonth();
+            
+            const anoAtivoNoApp = dataAtual.getFullYear();
+            const mesAtivoNoApp = dataAtual.getMonth();
+
             NOMES_MESES.forEach((nome, index) => {
                 const btnMes = document.createElement('button');
-                btnMes.className = `month-grid-btn ${index === mesSelecionado ? 'active' : ''}`;
+                
+                let ehMesPassado = false;
+                if (anoAtivoNoApp < anoAtualReal) {
+                    ehMesPassado = true;
+                } else if (anoAtivoNoApp === anoAtualReal && index < mesAtualReal) {
+                    ehMesPassado = true;
+                }
+
+                if (index === mesAtivoNoApp) {
+                    btnMes.className = 'month-grid-btn active';
+                } else if (ehMesPassado) {
+                    btnMes.className = 'month-grid-btn passed';
+                } else {
+                    btnMes.className = 'month-grid-btn';
+                }
+
                 btnMes.textContent = nome;
                 btnMes.addEventListener('click', () => {
                     const diaOriginal = dataAtual.getDate();
@@ -1122,10 +1228,16 @@
         function calcularTotais(chaveMes) {
             const totalEntradas = dadosFinanceiros[chaveMes]['entradas'].reduce((acc, item) => acc + item.valor, 0);
             const totalSaidas = dadosFinanceiros[chaveMes]['saidas'].reduce((acc, item) => acc + item.valor, 0);
+            
+            const totalDevedor = dadosFinanceiros[chaveMes]['saidas']
+                .filter(item => !item.pago)
+                .reduce((acc, item) => acc + item.valor, 0);
+
             const saldo = totalEntradas - totalSaidas;
 
             displayTotalEntradas.textContent = formatarMoeda(totalEntradas);
             displayTotalSaidas.textContent = formatarMoeda(totalSaidas);
+            displayTotalDevedor.textContent = formatarMoeda(totalDevedor);
             displaySaldo.textContent = formatarMoeda(saldo);
         }
 
@@ -1154,8 +1266,6 @@
         window.addEventListener('DOMContentLoaded', () => {
             renderizarMes();
         });
-
-        renderizarMes();
     })();
 </script>
 </body>
